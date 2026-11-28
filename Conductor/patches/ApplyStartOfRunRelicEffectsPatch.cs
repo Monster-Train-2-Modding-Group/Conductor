@@ -15,11 +15,7 @@ namespace Conductor.Patches
             {
                 foreach (IRelicEffect effect in currentRelic.GetEffects())
                 {
-                    if (effect is IPostStartOfRunRelicEffect postStartOfRunRelicEffect)
-                    {
-                        postStartOfRunRelicEffect.ApplyEffect(___relicEffectParams, ___allGameManagers.GetCoreManagers());
-                    }
-                    else if (effect is IRelicEffectPostStartOfRunEffect postStartOfRunEffect2)
+                    if (effect is IRelicEffectPostStartOfRunEffect postStartOfRunEffect2)
                     {
                         postStartOfRunEffect2.ApplyEffect(___relicEffectParams, ___allGameManagers.GetCoreManagers());
                     }
