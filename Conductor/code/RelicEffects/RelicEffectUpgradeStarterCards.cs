@@ -34,7 +34,7 @@ namespace Conductor.RelicEffects
     /// ]
     /// 
     /// </summary>
-    class RelicEffectUpgradeStarterCards : RelicEffectBase, IPostStartOfRunRelicEffect
+    class RelicEffectUpgradeStarterCards : RelicEffectBase, IRelicEffectPostStartOfRunEffect
     {
         public override PropDescriptions CreateEditorInspectorDescriptions()
         {

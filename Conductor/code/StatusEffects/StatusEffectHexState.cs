@@ -2,7 +2,7 @@
 
 namespace Conductor.StatusEffects
 {
-    class StatusEffectHexState : StatusEffectState, IOnOtherStatusEffectAdded
+    class StatusEffectHexState : StatusEffectState, IStatusEffectModifyOtherStatusEffect
     {
         public int OnOtherStatusEffectBeingAdded(int myStacks, string statusId, int numStacks)
         {
@@ -12,6 +12,7 @@ namespace Conductor.StatusEffects
             }
 
             var statusEffectData = StatusEffectManager.Instance.GetStatusEffectDataById(statusId);
+            // Shouldn't happen.
             if (statusEffectData == null)
                 return numStacks;
 

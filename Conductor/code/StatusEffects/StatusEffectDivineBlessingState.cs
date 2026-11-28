@@ -2,7 +2,7 @@
 
 namespace Conductor.StatusEffects
 {
-    class StatusEffectDivineBlessingState : StatusEffectState, IOnOtherStatusEffectAdded
+    class StatusEffectDivineBlessingState : StatusEffectState, IStatusEffectModifyOtherStatusEffect
     {
         public int OnOtherStatusEffectBeingAdded(int myStacks, string statusId, int numStacks)
         {
