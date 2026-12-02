@@ -4,9 +4,12 @@ using System.Text;
 
 namespace Conductor.Triggers
 {
-    public static class StatusEffectTriggerStages
+    internal static class StatusEffectTriggerStages
     {
-        public static StatusEffectData.TriggerStage OnShift;
-        public static StatusEffectData.TriggerStage OnCardPlayed;
+        internal static StatusEffectData.TriggerStage OnShift;
+        internal static StatusEffectData.TriggerStage OnCardPlayed;
+        internal static StatusEffectData.TriggerStage OnPreTeamUnitDamaged;
+        internal static StatusEffectData.TriggerStage OnTeamUnitBeingDamaged;
+        internal static StatusEffectData.TriggerStage OnTeamUnitDamaged;
     }
 }

@@ -1,18 +1,13 @@
 ﻿using Conductor.Extensions;
-using Conductor.patches;
 using Conductor.StatusEffects;
-using System;
-using UnityEngine.TextCore.Text;
 using static CardManager;
 using static CharacterState;
-using static CharacterTriggerData;
-using static CombatManager;
 
 namespace Conductor.Triggers
 {
-    public static class CharacterTriggers
+    internal static class CharacterTriggers
     {
-        public static CharacterTriggerData.Trigger AfterSpawnBetterEnchant;
+        internal static CharacterTriggerData.Trigger AfterSpawnBetterEnchant;
 
         /// <summary>
         /// Triggers when any allied unit takes damage from any source.
@@ -22,7 +17,7 @@ namespace Conductor.Triggers
         ///   paramInt2: DamageType casted to int.
         ///   overrideTargetCharacter: Character who was damaged by the action.
         /// </summary>
-        public static CharacterTriggerData.Trigger Vengeance;
+        internal static CharacterTriggerData.Trigger Vengeance;
         internal static bool OnAlliedCharacterHit(TriggerOnCharacterHitParams data, out QueueTriggerParams? queueTriggerParams)
         {
             if (data.DamagedCharacter.GetTeamType() == data.Character.GetTeamType())
@@ -52,7 +47,7 @@ namespace Conductor.Triggers
         ///   paramInt2: DamageType casted to int.
         ///   overrideTargetCharacter: Character who was damaged by the action.
         /// </summary>
-        public static CharacterTriggerData.Trigger FollowUp;
+        internal static CharacterTriggerData.Trigger FollowUp;
         internal static bool OnOpposingCharacterHitByDirectAttack(TriggerOnCharacterHitParams data, out QueueTriggerParams? queueTriggerParams)
         {
             // 1. The character damaged is an opposing unit.
@@ -85,7 +80,7 @@ namespace Conductor.Triggers
         ///   paramInt: Max Hand Size - Hand size.
         ///   paramInt2: The card's CardType as an int.
         /// </summary>
-        public static CharacterTriggerData.Trigger Junk;
+        internal static CharacterTriggerData.Trigger Junk;
         internal static bool OnDiscardedAnyCard(TriggerOnCardDiscardedParams data, out QueueTriggerParams? triggerQueueData)
         {
             DiscardCardParams discardCardParams = data.DiscardCardParams;
@@ -116,12 +111,12 @@ namespace Conductor.Triggers
         ///   paramInt2: 0 if triggered as a result of unit spawning, 1 otherwise.
         ///   overrideTargetCharacter: the other allied unit.
         /// </summary>
-        public static CharacterTriggerData.Trigger Encounter;
+        internal static CharacterTriggerData.Trigger Encounter;
 
         /// <summary>
         /// Triggers when a room card is played.
         /// </summary>
-        public static CharacterTriggerData.Trigger Furnish;
+        internal static CharacterTriggerData.Trigger Furnish;
         internal static bool OnPlayedRoom(TriggerOnCardPlayedParams data, out QueueTriggerParams? triggerQueueData)
         {
             var cardType = data.Card.GetCardType();
@@ -141,7 +136,7 @@ namespace Conductor.Triggers
         ///   paramInt: 1 if the card was a scourge, 0 otherwise.
         ///   paramInt2: always 1.
         /// </summary>
-        public static CharacterTriggerData.Trigger Penance;
+        internal static CharacterTriggerData.Trigger Penance;
 
         /// <summary>
         /// Triggers when a Blight or Scourge is played or discarded
@@ -150,7 +145,7 @@ namespace Conductor.Triggers
         ///   paramInt: 1 if the card was a scourge, 0 otherwise.
         ///   paramInt2: 1 if the card was played, 0 otherwise.
         /// </summary>
-        public static CharacterTriggerData.Trigger Accursed;
+        internal static CharacterTriggerData.Trigger Accursed;
         internal static bool OnPlayedBlightOrScourge(TriggerOnCardPlayedParams data, out QueueTriggerParams? triggerQueueData)
         {
             var cardType = data.Card.GetCardType();
@@ -189,7 +184,7 @@ namespace Conductor.Triggers
             return false;
         }
 
-        public static CharacterTriggerData.Trigger Absolve;
+        internal static CharacterTriggerData.Trigger Absolve;
         internal static bool OnPurgedBlightOrScourge(TriggerOnCardPurgedParams data, out QueueTriggerParams? triggerQueueData)
         {
             CardType cardType = data.Card.GetCardType();
@@ -210,27 +205,29 @@ namespace Conductor.Triggers
             return false;
         }
 
-        public static CharacterTriggerData.Trigger Divination;
+        internal static CharacterTriggerData.Trigger Divination;
 
-        public static CharacterTriggerData.Trigger Binder;
+        internal static CharacterTriggerData.Trigger Binder;
         /// <summary>
         /// Triggers when any ability is used on the floor.
         /// Equipped -> Artificer as Conjure -> Evoke
         /// 
         /// Parameters
         ///   paramInt: 1 if this unit is the one that activated an ability, 0 otherwise.
+        ///   paramInt2: 1 if the ability activated was a room ability, 0 otherwise.
         ///   overrideTargetCharacter: Character that activated the ability.
         /// </summary>
-        public static CharacterTriggerData.Trigger Evoke;
+        internal static CharacterTriggerData.Trigger Evoke;
         internal static bool OnPlayedUnitAbility(TriggerOnCardPlayedParams data, out QueueTriggerParams? triggerQueueData)
         {            
-            if (data.Card.IsUnitAbility())
+            if (data.Card.IsAnyAbility())
             {
                 triggerQueueData = new QueueTriggerParams
                 {
                     fireTriggersData = new FireTriggersData
                     {
                         paramInt = data.Character == data.CharacterThatActivatedAbility ? 1 : 0,
+                        paramInt2 = data.Card.IsUnitAbility() ? 0 : 1,
                         overrideTargetCharacter = data.CharacterThatActivatedAbility
                     }
                 };
@@ -240,7 +237,7 @@ namespace Conductor.Triggers
             return false;
         }
 
-        public static CharacterTriggerData.Trigger Resonance;
+        internal static CharacterTriggerData.Trigger Resonance;
         internal static bool OnPyreTakeDamage(TriggerOnPyreDamageParams data, out QueueTriggerParams? triggerQueueData)
         {
             // Shouldn't need to do this generally (since it is done when the trigger is fired on the character),
@@ -264,7 +261,7 @@ namespace Conductor.Triggers
             return false;
         }
 
-        public static CharacterTriggerData.Trigger Vanish;
+        internal static CharacterTriggerData.Trigger Vanish;
         internal static bool OnEphemeralCardPlayed(TriggerOnCardPlayedParams data, out QueueTriggerParams? triggerQueueData)
         {
             // Ephemeral cards get purged twice when played, only trigger off the natural discard.
@@ -299,7 +296,7 @@ namespace Conductor.Triggers
         ///   paramInt: Number of distinct buffs on unit.
         ///   paramInt2: total number of stacks of statusId
         /// </summary>
-        public static CharacterTriggerData.Trigger OnBuffed;
+        internal static CharacterTriggerData.Trigger OnBuffed;
         internal static bool OnGainedABuff(TriggerOnStatusAddedParams data, out QueueTriggerParams? triggerQueueData)
         {
             if (data.StatusEffectStack.State.GetDisplayCategory() == StatusEffectData.DisplayCategory.Positive)
@@ -327,7 +324,7 @@ namespace Conductor.Triggers
         ///   paramInt: Number of distinct debuffs on unit.
         ///   paramInt2: total number of stacks of statusId
         /// </summary>
-        public static CharacterTriggerData.Trigger OnDebuffed;
+        internal static CharacterTriggerData.Trigger OnDebuffed;
         internal static bool OnGainedADebuff(TriggerOnStatusAddedParams data, out QueueTriggerParams? triggerQueueData)
         {
             if (data.StatusEffectStack.State.GetDisplayCategory() == StatusEffectData.DisplayCategory.Negative)
@@ -347,7 +344,7 @@ namespace Conductor.Triggers
             return false;
         }
 
-        public static CharacterTriggerData.Trigger OnGrowthGained;
+        internal static CharacterTriggerData.Trigger OnGrowthGained;
         internal static bool OnGainedGrowth(TriggerOnStatusAddedParams data, out QueueTriggerParams? triggerQueueData)
         {
             if (data.StatusEffectStack.State is StatusEffectGrowthState)
@@ -366,7 +363,7 @@ namespace Conductor.Triggers
             triggerQueueData = null;
             return false;
         }
-        public static CharacterTriggerData.Trigger OnGrowthLost;
+        internal static CharacterTriggerData.Trigger OnGrowthLost;
         internal static bool OnLostGrowth(TriggerOnStatusRemovedParams data, out QueueTriggerParams? triggerQueueData)
         {
             if (data.StatusEffectStack.State is StatusEffectGrowthState)

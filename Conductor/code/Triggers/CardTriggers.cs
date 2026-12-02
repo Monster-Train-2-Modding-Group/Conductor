@@ -1,7 +1,7 @@
 ﻿namespace Conductor.Triggers
 {
-    public static class CardTriggers
+    internal static class CardTriggers
     {
-        public static CardTriggerType Junk;
+        internal static CardTriggerType Junk;
     }
 }

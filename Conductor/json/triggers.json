@@ -111,8 +111,8 @@
         "chinese": "营造"
       },
       "descriptions": {
-        "english": "Triggers when any unit's ability is activated on this floor.",
-        "chinese": "本层任意单位的能力激活时触发。"
+        "english": "Triggers when an ability is activated on this floor.",
+        "chinese": "当本层中的某项能力被激活时触发。"
       },
       "sprite": "@trigger_evoke"
     },
