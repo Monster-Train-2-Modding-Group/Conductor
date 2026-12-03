@@ -6,6 +6,15 @@
     },
     {
       "id": "on_card_played"
+    },
+    {
+      "id": "on_pre_team_unit_damaged"
+    },
+    {
+      "id": "on_team_unit_being_damaged"
+    },
+    {
+      "id": "on_team_unit_damaged"
     }
   ]
 }
