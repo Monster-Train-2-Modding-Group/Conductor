@@ -3,7 +3,7 @@
 namespace Conductor.TargetModes
 {
     /// <summary>
-    /// Target mode that targets the unit behind self. Only meaningful when played from an effect in a CharacterTrigger.
+    /// Target mode that targets the single unit behind self. Only meaningful when played from an effect in a CharacterTrigger.
     /// </summary>
     class BehindSelf : CharacterTargetSelector
     {

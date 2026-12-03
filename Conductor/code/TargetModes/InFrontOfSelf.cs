@@ -3,7 +3,7 @@
 namespace Conductor.TargetModes
 {
     /// <summary>
-    /// Target mode that targets the unit in front of self. Only meaningful when played from an effect in a CharacterTrigger.
+    /// Target mode that targets the single unit in front of self. Only meaningful when played from an effect in a CharacterTrigger.
     /// </summary>
     class InFrontOfSelf : CharacterTargetSelector
     {
