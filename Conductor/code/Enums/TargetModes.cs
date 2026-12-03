@@ -15,6 +15,6 @@
         internal static TargetMode HigestAttackExcludingSelf;
         internal static TargetMode BackInAllRooms;
         internal static TargetMode NUnits;
-
+        internal static TargetMode UnitsBehindSelf;
     }
 }
