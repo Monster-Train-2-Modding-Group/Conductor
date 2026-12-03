@@ -1,0 +1,49 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "status_effects": [
+    {
+      "id": "interceptor",
+      "class_name": "@StatusEffectInterceptorState",
+      "names": {
+        "english": "Interceptor",
+        "chinese": ""
+      },
+      "card_tooltips": {
+        "english": "Unit intercepts and takes damage for the units behind it.",
+        "chinese": ""
+      },
+      "character_tooltips": {
+        "english": "Unit intercepts and takes damage for the units behind it.",
+        "chinese": ""
+      },
+      "replacement_texts": {
+        "english": "<b>Shield</b>",
+        "chinese": ""
+      },
+      "trigger_stage": "@on_pre_team_unit_damaged",
+      "additional_trigger_stages": [ "@on_team_unit_being_damaged" ],
+      "is_propagatable": false,
+      "display_category": "persistent",
+      "is_stackable": false,
+      "icon": "@shield"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "shield",
+      "path": {
+        "bundle": "@ConductorAssets",
+        "asset_path": "Assets/Conductor/Textures/status_interceptor.png"
+      }
+    }
+  ],
+  "atlas_icons": [
+    {
+      "id": "shield",
+      "path": {
+        "bundle": "@ConductorAssets",
+        "asset_path": "Assets/Conductor/Textures/status_interceptor_tooltip.png"
+      }
+    }
+  ]
+}
