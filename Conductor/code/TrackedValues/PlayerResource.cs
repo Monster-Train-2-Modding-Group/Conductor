@@ -11,12 +11,15 @@ using System.Text.Json.Serialization;
 namespace Conductor.TrackedValues
 {
     /// <summary>
-    /// A Player Resource, similar to DragonsHoard.
+    /// A Player Resource, similar to DragonsHoard and Devotion/Monolith.
     /// 
-    /// This class represents a global variable that can be used with the TrackedValue system,
+    /// This class represents a global variable that should be used with the TrackedValue system,
     /// its value is tracked throughout the entire run. The class does not keep track of the
     /// value for the different EntryDurations however. It is just a total of a stat that you have
     /// and can spend. 
+    /// 
+    /// As of 0.6.1 a maximum cap can be assigned at creation time, however, this maximum can not be changed
+    /// once created. If you need a maximum that can change, recommended to subclass and override GetMaximum.
     /// 
     /// This class is also Serialiable and must be registered with the SaveDataRegistry after creation.
     /// 
@@ -29,16 +32,38 @@ namespace Conductor.TrackedValues
     /// </summary>
     public class PlayerResource : AbstractTrackedValueHandler, ISaveData
     {
-        private int current = 0;
-        private int preview = 0;
-        private readonly ClassData? associatedClass;
+        protected int current = 0;
+        protected int preview = 0;
+        protected readonly int maximum = Int32.MaxValue;
+        protected readonly ClassData? associatedClass;
 
-        private int ActiveStat => (SaveManager != null && SaveManager.PreviewMode) ? preview : current;
+        protected int ActiveStat => (SaveManager != null && SaveManager.PreviewMode) ? preview : current;
         private readonly string key;
         public string Key => key;
 
+        /// <summary>
+        /// Creates a PlayerResource with no maximum cap of it.
+        /// </summary>
+        /// <param name="saveDataKey">SaveData key (must be unique)</param>
+        /// <param name="associatedClass">Clan for which the Resource is associated with.</param>
         public PlayerResource(string saveDataKey, ClassData? associatedClass = null)
         {
+            this.key = saveDataKey;
+            this.associatedClass = associatedClass;
+        }
+
+        /// <summary>
+        /// Creates a PlayerResource with a hard cap that can't be changed.
+        /// If you require things that increase the maximum cap (like a specific relic effect)
+        /// You should inherit from this class and override GetMaximum.
+        /// Note that the maximum is not serialized, if you need to serialize it then override the ISaveData methods.
+        /// </summary>
+        /// <param name="maximum">Maximum amount of the resource.</param>
+        /// <param name="saveDataKey">SaveData key (must be unique)</param>
+        /// <param name="associatedClass">Clan for which the Resource is associated with.</param>
+        public PlayerResource(int maximum, string saveDataKey, ClassData? associatedClass = null)
+        {
+            this.maximum = maximum;
             this.key = saveDataKey;
             this.associatedClass = associatedClass;
         }
@@ -68,7 +93,10 @@ namespace Conductor.TrackedValues
 
         /// <summary>
         /// Increment the stat value. This function is not intended to be called directly.
-        /// If you do then be sure to call the function both EntryDuration.ThisTurn and ThisBattle.
+        /// 
+        /// This function is automatically called when the TrackedValue is registered by calling SetTrackedValueHandler
+        /// after retrieving the TrackedValue from the framework. Instead you should call CardStatistics.IncrementStat
+        /// with your TrackedValueType.
         /// </summary>
         public override void IncrementValue(CardState? card, int amount, CardStatistics.EntryDuration entryDuration = CardStatistics.EntryDuration.ThisTurn)
         {
@@ -78,18 +106,20 @@ namespace Conductor.TrackedValues
             int previous = ActiveStat;
             if (SaveManager != null && SaveManager.PreviewMode)
             {
-                preview += amount;
+                preview = Math.Clamp(preview + amount, 0, GetMaximum());
             }
             else
             {
-                current += amount;
+                int oldCurrent = current;
+                current = Math.Clamp(current + amount, 0, GetMaximum());
                 preview = current;
-                ValueChanged(current, previous, card, entryDuration);
+                if (current != oldCurrent)
+                    ValueChanged(current, previous, card, entryDuration);
             }
         }
 
         /// <summary>
-        /// Helper function to directly modify the stat
+        /// Helper function to directly modify the stat. For testing.
         /// </summary>
         /// <param name="amount">Set the current value for EntryDuration.</param>
         /// <param name="entryDuration">EntryDuration to modify.</param>
@@ -100,14 +130,21 @@ namespace Conductor.TrackedValues
             int previous = ActiveStat;
             if (SaveManager != null && SaveManager.PreviewMode)
             {
-                preview = amount;
+                preview = Math.Clamp(amount, 0, GetMaximum());
             }
             else
             {
-                current = amount;
+                int oldCurrent = current;
+                current = Math.Clamp(amount, 0, GetMaximum());
                 preview = current;
-                ValueChanged(current, previous, card, entryDuration);
+                if (current != oldCurrent)
+                    ValueChanged(current, previous, card, entryDuration);
             }
+        }
+
+        public virtual int GetMaximum()
+        {
+            return maximum;
         }
 
         public override void OnBattleEnd()
