@@ -1,20 +1,20 @@
 ﻿namespace Conductor.Enums
 {
-    public static class TargetModes
+    internal static class TargetModes
     {
-        public static TargetMode PlayedCard;
-        public static TargetMode OverrideTargetCharacter;
-        public static TargetMode InFrontOfSelf;
-        public static TargetMode BehindSelf;
-        public static TargetMode AroundSelf;
-        public static TargetMode Strongest;
-        public static TargetMode HighestAttack;
-        public static TargetMode LowestAttack;
-        public static TargetMode HighestAttackAllRooms;
-        public static TargetMode LowestAttackAllRooms;
-        public static TargetMode HigestAttackExcludingSelf;
-        public static TargetMode BackInAllRooms;
-        public static TargetMode NUnits;
+        internal static TargetMode PlayedCard;
+        internal static TargetMode OverrideTargetCharacter;
+        internal static TargetMode InFrontOfSelf;
+        internal static TargetMode BehindSelf;
+        internal static TargetMode AroundSelf;
+        internal static TargetMode Strongest;
+        internal static TargetMode HighestAttack;
+        internal static TargetMode LowestAttack;
+        internal static TargetMode HighestAttackAllRooms;
+        internal static TargetMode LowestAttackAllRooms;
+        internal static TargetMode HigestAttackExcludingSelf;
+        internal static TargetMode BackInAllRooms;
+        internal static TargetMode NUnits;
 
     }
 }
