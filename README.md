@@ -28,10 +28,10 @@ No manual setup is needed.
 
    ```toml
    [package.dependencies]
-   Conductor-Conductor = "0.5.19"
+   Conductor-Conductor = "0.6.1"
    ```
    
-   Replace the version string 0.5.19 with the latest version.
+   Replace the version string 0.6.1 with the latest version.
 
 2. If testing locally, download the latest release and extract it into your `BepInEx/plugins` folder.
 
@@ -40,17 +40,19 @@ No manual setup is needed.
    * Add a package reference to your `.csproj`:
 
      ```xml
-     <PackageReference Include="Conductor.MonsterTrain2" Version="0.5.*" />
+     <PackageReference Include="Conductor.MonsterTrain2" Version="0.6.*" />
      ```
 
 ---
 
 ## Usage
 
-Check out the [**Conductor Wiki**](https://github.com/Monster-Train-2-Modding-Group/Conductor/wiki) for setup guides, API references, and examples.
+(WIP) Check out the [**Conductor Wiki**](https://github.com/Monster-Train-2-Modding-Group/Conductor/wiki) for setup guides, API references, and examples.
 
 >  **Important:**
 > Do **not** copy any code or JSON directly from this repository.
+> Do **not** modify or patch any functions in this library.
+> Do **not** modify any GameData present in this library as changes may break mods that use that GameData. If you would like to suggest a change please bring it up in the #mt2-modding channel linked below
 > Many assets depend on Conductor internals and will not function standalone.
 > Instead, **reference** Conductor’s effects, statuses, and utilities within your own project.
 
@@ -73,5 +75,3 @@ If you’d like to help expand Conductor’s features or documentation:
 * Open an issue with feature requests or bug reports
 * Submit a pull request
 * Join the discussion on the MT2 Discord [#mt2-modding](https://discord.com/channels/336546996779483136/1377778943674810368) channel.
-
-

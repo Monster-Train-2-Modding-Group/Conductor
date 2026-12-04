@@ -11,6 +11,7 @@ using Conductor.Triggers;
 using HarmonyLib;
 using I2.Loc;
 using MonoMod.Utils;
+using Spine;
 using System.Reflection;
 using TrainworksReloaded.Base;
 using TrainworksReloaded.Base.Enums;
@@ -24,8 +25,8 @@ using UnityEngine;
 
 namespace Conductor
 {
-    
     [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
+    [BepInDependency("TrainworksReloaded.Plugin")]
     public class Plugin : BaseUnityPlugin
     {
         internal static new ManualLogSource Logger = new(MyPluginInfo.PLUGIN_GUID);
@@ -61,14 +62,15 @@ namespace Conductor
                         "json/status_effects/hex.json",
                         "json/status_effects/hyper.json",
                         "json/status_effects/intangible.json",
+                        "json/status_effects/interceptor.json",
                         //"json/status_effects/siege.json",
                         //"json/status_effects/portal.json",
-                        
+
                         "json/status_effects/recoil.json",
                         "json/status_effects/skewer.json",
                         "json/status_effects/smirk.json",
                         "json/status_effects/sparkles.json",
-                        //"json/status_effects/replicate.json",
+                        "json/status_effects/replicate.json",
 
                         //"json/status_effects/test.json",
                         "json/status_effects/other_sprites.json",
@@ -80,8 +82,8 @@ namespace Conductor
                         "json/triggers.json",
                         "json/tracked_values.json",
                         "json/status_effect_trigger_stages.json"
-                        //,"json/test.json"
-                        //,"json/test2.json"
+                    //, "json/test.json"
+                    //,"json/test2.json"
                     );
                 }
             );
@@ -109,7 +111,11 @@ namespace Conductor
                     }
 
                     var register = c.GetInstance<IRegister<CardPool>>();
-                    Utilities.CardsThatTargetMultipleRooms =  register.GetValueOrDefault("CardsThatTargetMultipleRooms");
+                    Utilities.CardsThatTargetMultipleRooms = register.GetValueOrDefault("CardsThatTargetMultipleRooms");
+
+                    // TOOD Migrate in_front_of_self -> unit_in_front_of_self
+                    //              behind_self -> unit_behind_self
+                    // var targetModeRegister = c.GetInstance<TargetModeRegister>();
 
                     // TODO Migrate pierce -> skewer Framework looks up status effect by GetStatusId().
                     /*var statusEffectRegister = c.GetInstance<StatusEffectDataRegister>();
@@ -129,7 +135,7 @@ namespace Conductor
                     {
                         return ctx.GetCharacterTriggerEnum(id);
                     }
-                    
+
                     CharacterTriggers.Absolve = GetTrigger("Absolve").SetToTriggerOnCardPurged(CharacterTriggers.OnPurgedBlightOrScourge);
                     CharacterTriggers.Vanish = GetTrigger("Vanish").SetToTriggerOnCardPlayed(CharacterTriggers.OnEphemeralCardPlayed).SetToTriggerOnCardDiscarded(CharacterTriggers.OnEphemeralCardDiscarded);
                     CharacterTriggers.Vengeance = GetTrigger("Vengeance").SetToTriggerOnCharacterHit(CharacterTriggers.OnAlliedCharacterHit);
@@ -152,7 +158,6 @@ namespace Conductor
                     CharacterTriggers.Encounter = GetTrigger("Encounter");
 
                     // Setup Card Triggers.
-                    
                     CardTriggerType GetCardTrigger(string id)
                     {
                         return ctx.GetCardTriggerEnum(id);
@@ -195,6 +200,7 @@ namespace Conductor
                     Enums.TargetModes.HigestAttackExcludingSelf = GetTargetMode("highest_attack_excluding_self").SetTargetModeSelector(new HighestAttackExcludingSelf());
                     Enums.TargetModes.BackInAllRooms = GetTargetMode("back_in_all_rooms").SetTargetModeSelector(new BackInAllRooms());
                     Enums.TargetModes.NUnits = GetTargetMode("n-units").SetTargetModeSelector(new NUnits());
+                    Enums.TargetModes.UnitsBehindSelf = GetTargetMode("units_behind_self").SetTargetModeSelector(new AllUnitsBehindSelf());
 
                     // TrackedValue implementation wiring.
                     CardStatistics.TrackedValueType GetTrackedValueType(string id)
@@ -216,6 +222,9 @@ namespace Conductor
                     }
                     StatusEffectTriggerStages.OnShift = GetTriggerStage("on_shift");
                     StatusEffectTriggerStages.OnCardPlayed = GetTriggerStage("on_card_played");
+                    StatusEffectTriggerStages.OnPreTeamUnitDamaged = GetTriggerStage("on_pre_team_unit_damaged");
+                    StatusEffectTriggerStages.OnTeamUnitBeingDamaged = GetTriggerStage("on_team_unit_being_damaged");
+                    StatusEffectTriggerStages.OnTeamUnitDamaged = GetTriggerStage("on_team_unit_damaged");
 
                     // Fix dormant
                     var dormant = StatusEffectManager.Instance.GetStatusEffectDataById("dormant");
@@ -225,6 +234,8 @@ namespace Conductor
                     Utilities.SetupTraitTooltips(Assembly.GetExecutingAssembly());
                     Utilities.SetupCardEffectTooltips(Assembly.GetExecutingAssembly());
                     Utilities.MarkEffectAsStatusGivingEffect(typeof(CardEffectAddStatusEffectUpToMaximum));
+
+                    AuditFrameworkPatches();
                 }
             );
 
@@ -233,6 +244,26 @@ namespace Conductor
             var harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
             harmony.PatchAll();
         }
+
+        internal static void AuditFrameworkPatches()
+        {
+            foreach (var method in Harmony.GetAllPatchedMethods())
+            {
+                if (typeof(Plugin).Assembly != method.DeclaringType.Assembly) continue;
+
+                var patches = Harmony.GetPatchInfo(method);
+                var patchTargets = string.Join(", ", patches.Prefixes.Concat(patches.Postfixes).Concat(patches.Transpilers)
+                           .Select(p => $"{p.owner} ({p.PatchMethod.DeclaringType?.FullName}.{p.PatchMethod.Name})"));
+
+                Logger.LogWarning(
+                    $"[Conductor] UNSUPPORTED INTERNAL PATCH DETECTED on '{method.DeclaringType.FullName}.{method.Name}' " +
+                    $"applied by: {patchTargets}. " +
+                    $"Internal framework methods may change without notice and will break your mod. " +
+                    $"ACTION REQUIRED: Remove this HarmonyPatch as changing behavior of this library changes the behavior for all mods that depend on this one. " +
+                    $"If there is a specific use-case you desire, a bug found, or wanted feature missing please file an issue in Conductor's github repo " +
+                    $"or make a request in the ShinyShoe discord #mt2-modding channel. " +
+                    $"Otherwise, if this is a specific effect/trait you are patching, you can make your own local fork of the effect and make changes (preferable to ask for an official change).");
+            }
+        }
     }
 }
-

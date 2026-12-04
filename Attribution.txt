@@ -23,3 +23,4 @@ Divination icon:https://www.flaticon.com/free-icons/crystal-ball title="crystal 
 Divide icon: <a href="https://www.flaticon.com/free-icons/cell-division" title="cell division icons">Cell division icons created by Vector Stall - Flaticon</a>
 Replicate icon: <a href="https://www.flaticon.com/free-icons/dna" title="dna icons">Dna icons created by Royyan Wijaya - Flaticon</a>
 Sparkles icon: <a href="https://www.flaticon.com/free-icons/glare" title="glare icons">Glare icons created by Magnific - Flaticon</a>
+Interceptor icon: https://game-icons.net/1x1/lorc/surrounded-shield.html + https://www.flaticon.com/free-icon/shield_10697997?term=shield&page=1&position=4&origin=search&related_id=10697997

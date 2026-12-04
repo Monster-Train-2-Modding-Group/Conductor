@@ -118,11 +118,7 @@ namespace Conductor.Patches
     {
         public static void Postfix(RewardData reward, List<CardData> cardDatasCollected)
         {
-            if (reward is ICardGiverReward cardGiverReward)
-            {
-                cardDatasCollected.AddRange(cardGiverReward.GetAllCardData());
-            }
-            else if (reward is IRewardWithCards rewardWithCards)
+            if (reward is IRewardWithCards rewardWithCards)
             {
                 cardDatasCollected.AddRange(rewardWithCards.GetAllCardData());
             }

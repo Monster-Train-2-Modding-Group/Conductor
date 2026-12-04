@@ -4,14 +4,14 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "Conductor"
 name = "Conductor"
-versionNumber = "0.6.0"
-description = "Central library of reusable custom effects, status effects, and keywords to make modding Monster Train 2 safer and easier, used as a dependency for other mods."
+versionNumber = "0.6.1"
+description = "Companion modding framework to Trainworks. Simplifies modding with an C# API abstraction layer to easily extend the game with new mechanics, alongside a shared library of custom card effects, status effects, triggers, and keywords."
 websiteUrl = "https://github.com/Monster-Train-2-Modding-Group/Conductor"
 containsNsfwContent = false
 
 [package.dependencies]
 BepInEx-BepInExPack = "5.4.2100"
-MT2-Trainworks_Reloaded = "0.7.33"
+MT2-Trainworks_Reloaded = "0.8.2"
 
 [build]
 icon = "./icon.png"

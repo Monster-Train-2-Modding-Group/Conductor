@@ -1,0 +1,50 @@
+﻿{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "status_effects": [
+    {
+      "id": "replicate",
+      "class_name": "@StatusEffectReplicateState",
+      "names": {
+        "english": "Replicate"
+      },
+      "stackable_names": {
+        "english": "Replicate {0}"
+      },
+      "card_tooltips": {
+        "english": "The next time this unit is killed, create a copy per stack of <b>Replicate</b> and apply this unit's upgrades and stat changes."
+      },
+      "character_tooltips": {
+        "english": "The next time this unit is killed, create [codeint0] copies and apply this unit's upgrades and stat changes."
+      },
+      "replacement_texts": {
+        "english": "<b>Replicate</b>"
+      },
+      "param_int": 1,
+      "trigger_stage": "on_death",
+      "is_propagatable": false,
+      "display_category": "persistent",
+      "exclude_monster_propagation": true,
+      "exclude_hero_propagation": true,
+      "is_stackable": true,
+      "icon": "@replicate"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "replicate",
+      "path": {
+        "bundle": "@ConductorAssets",
+        "asset_path": "Assets/Conductor/Textures/status_replicate.png"
+      }
+    }
+  ],
+  "atlas_icons": [
+    {
+      "id": "replicate",
+      "path": {
+        "bundle": "@ConductorAssets",
+        "asset_path": "Assets/Conductor/Textures/status_replicate_tooltip.png"
+      }
+    }
+  ]
+}

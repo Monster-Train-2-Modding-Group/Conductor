@@ -1,3 +1,14 @@
+## V0.6.1
+- Change Evoke to trigger off room abilities (Please note that modders are advised to not change any triggers/effects in the framework if you need to change something make a copy of it AliasTriggerOfType and make your changes. Otherwise changes affect ALL mods using the item and may cause breakages).
+- Change visibility of various triggers these were never meant to be public (and reinforces the advice above).
+- Remove Obsoleted interface implementations (All released mods were migrated to the new interfaces, if your mod has a custom effect that was broken due to the change please recompile mod and check messages). The interfaces will be completed removed next update.
+- Add Interceptor (User defends and takes damage for allies behind it from direct attacks and abilities).
+- Add Replicate (Copies of the unit are summoned when the unit dies).
+- Add CardTraitReturnEquipmentIfReequipped. (If on an equipment, when it is replaced the existing equipment card returns to hand).
+- PlayerResource can now be configured with a Maximum value.
+- New StatusEffectData.TriggerStage(s) on_pre_team_unit_damaged, on_team_unit_being_damaged, on_team_unit_damaged. Triggers for team before PreFlatDamageIncrease/OnPreAttacked, and after OnPreAttackedTenacious respectively.
+- Add TargetMode UnitsBehindSelf.
+
 ## V0.6.0
 - Bump version for Punished.
 - Fix preview crash when playing a card on a cardless unit.
