@@ -21,6 +21,9 @@ namespace Conductor.Interfaces
         public TargetMode TargetMode { get; }
     }
 
+    /// <summary>
+    /// Interface to make a status effect that changes the attacking target mode.
+    /// </summary>
     public interface IStatusEffectChangeAttackingTargetMode
     {
         /// <summary>
