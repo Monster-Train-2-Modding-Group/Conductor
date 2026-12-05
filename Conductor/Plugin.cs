@@ -149,8 +149,6 @@ namespace Conductor
                     CharacterTriggers.AfterSpawnBetterEnchant = GetTrigger("AfterSpawnBetterEnchant").AliasOfTriggerType(CharacterTriggerData.Trigger.AfterSpawnEnchant);
                     CharacterTriggers.OnBuffed = GetTrigger("OnBuffed").SetToTriggerOnStatusEffectAdded(CharacterTriggers.OnGainedABuff).AllowTriggerToFirePreCharacterTriggerStatus();
                     CharacterTriggers.OnDebuffed = GetTrigger("OnDebuffed").SetToTriggerOnStatusEffectAdded(CharacterTriggers.OnGainedADebuff).AllowTriggerToFirePreCharacterTriggerStatus();
-                    CharacterTriggers.OnGrowthGained = GetTrigger("OnGrowthGained").SetToTriggerOnStatusEffectAdded(CharacterTriggers.OnGainedGrowth).AllowTriggerToFirePreCharacterTriggerStatus();
-                    CharacterTriggers.OnGrowthLost = GetTrigger("OnGrowthLost").SetToTriggerOnStatusEffectRemoved(CharacterTriggers.OnLostGrowth).AllowTriggerToFirePreCharacterTriggerStatus();
                     CharacterTriggers.Binder = GetTrigger("Binder");
                     CharacterTriggers.Divination = GetTrigger("Divination");
 

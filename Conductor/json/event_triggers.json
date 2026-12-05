@@ -8,14 +8,6 @@
     {
       "id": "OnDebuffed",
       "hidden": true
-    },
-    {
-      "id": "OnGrowthGained",
-      "hidden": true
-    },
-    {
-      "id": "OnGrowthLost",
-      "hidden": true
     }
   ]
 }
