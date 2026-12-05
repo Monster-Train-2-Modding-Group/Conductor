@@ -22,7 +22,7 @@
     /// </summary>
     public class RoomStateDamageSpellCostModifier : RoomStateCostModifierBase
     {
-        public static List<Type> DamagingCardEffects =
+        internal static List<Type> DamagingCardEffects =
         [
             typeof(CardEffectDamage),
             typeof(CardEffectDamageByPercentRemainingHealth),
@@ -32,6 +32,18 @@
             typeof(CardEffectDamagePerTargetAttack),
             typeof(CardEffectDamageWithTrample),
             typeof(CardEffectHealAndDamageRelative),
+            typeof(CardEffectDamageFloorByFloor),
+            typeof(CardEffectDamageFrontOppositeTeam),
+            typeof(CardEffectDamageFrontPerTargetMissingHp),
+            typeof(CardEffectDamageGrantEmberIfAlive),
+            typeof(CardEffectDamagePerDevotionLevel),
+            typeof(CardEffectDamagePerFriendlyDamageTaken),
+            typeof(CardEffectDamagePerFriendlyMissingHp),
+            typeof(CardEffectDamagePerOwnerDamageTaken),
+            typeof(CardEffectDamagePerPyreAttack),
+            typeof(CardEffectDamagePerStatusEffect),
+            typeof(CardEffectDragThemDown),
+            typeof(CardEffectExaltation),
         ];
 
         public override int GetModifiedCardPlayedCost(CardState cardState, CardStatistics cardStatistics)

@@ -22,7 +22,9 @@
     public class RoomStateHealSpellCostModifier : RoomStateCostModifierBase
     {
         // TODO discover all of the new Healing Card Effects that don't inherit from CardEffectHeal.
-        public static List<Type> OtherHealingCardEffects = [];
+        internal static List<Type> OtherHealingCardEffects = [
+            typeof(CardEffectHealUpToPercent),
+        ];
         // CardEffectHealPyrePerEmberCost is ommitted intentionally. It doesn't inherit from CardEffectHeal. (Holystone implementation).
 
         public override int GetModifiedCardPlayedCost(CardState cardState, CardStatistics cardStatistics)
