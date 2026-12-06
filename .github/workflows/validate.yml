@@ -24,4 +24,7 @@ jobs:
       run: pip install check-jsonschema
 
     - name: Validate JSON Schema
-      run: check-jsonschema Conductor/json/**/*.json --schemafile=https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/download/latest/schema.json
+      shell: bash
+      run: |
+        shopt -s globstar
+        check-jsonschema Conductor/json/**/*.json --schemafile https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json
