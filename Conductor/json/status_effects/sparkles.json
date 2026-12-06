@@ -13,7 +13,7 @@
         "chinese": "闪烁 {0}"
       },
       "card_tooltips": {
-        "english": "Unit takes 1 damage per stack when you play a spell on this floor.<br>Does not decrease.",
+        "english": "Unit takes 1 damage per stack when you play a spell on this floor.<br>Does not decrease."
         "chinese": "当你在该楼层打出法术时，单位每层受到 1 点伤害。<br>此数值不会降低。"
       },
       "character_tooltips": {
