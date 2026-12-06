@@ -25,7 +25,7 @@ jobs:
 
     - name: Validate JSON Schema
       shell: bash
-run: |
+      run: |
         mapfile -d '' files < <(find . -path './.github' -prune -o -type f -path '*/json/*.json' -print0)
         if [ "${#files[@]}" -eq 0 ]; then
           echo "Error: No JSON files matched!"
