@@ -5,24 +5,24 @@
       "id": "sparkles",
       "class_name": "@StatusEffectSparklesState",
       "names": {
-        "english": "Sparkles"
-        "chinese": ""
+        "english": "Sparkles",
+        "chinese": "闪烁"
       },
       "stackable_names": {
         "english": "Sparkles {0}",
-        "chinese": " {0}"
+        "chinese": "闪烁 {0}"
       },
       "card_tooltips": {
         "english": "Unit takes 1 damage per stack when you play a spell on this floor.<br>Does not decrease.",
-        "chinese": ""
+        "chinese": "当你在该楼层打出法术时，单位每层受到 1 点伤害。<br>此数值不会降低。"
       },
       "character_tooltips": {
         "english": "Takes [codeint0] damage when you play a spell on this floor.<br>Does not decrease.",
-        "chinese": ""
+        "chinese": "在此楼层打出法术时，受到 [codeint0] 点伤害。<br>该数值不会降低。"
       },
       "replacement_texts": {
         "english": "<b>Sparkles</b>",
-        "chinese": "<b></b>"
+        "chinese": "<b>闪烁</b>"
       },
       "is_propagatable": true,
       "exclude_monster_propagation": true,
