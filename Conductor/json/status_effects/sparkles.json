@@ -5,7 +5,7 @@
       "id": "sparkles",
       "class_name": "@StatusEffectSparklesState",
       "names": {
-        "english": "Sparkles",
+        "english": "Sparkles"
         "chinese": "闪烁"
       },
       "stackable_names": {
