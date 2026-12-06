@@ -11,10 +11,10 @@
         "english": "Replicate {0}"
       },
       "card_tooltips": {
-        "english": "The next time this unit is killed, create a copy per stack of <b>Replicate</b> and apply this unit's upgrades and stat changes."
+        "english": "When this unit is destroyed, create a copy per stack of <b>Replicate</b> and apply this unit's upgrades and stat changes."
       },
       "character_tooltips": {
-        "english": "The next time this unit is killed, create [codeint0] copies and apply this unit's upgrades and stat changes."
+        "english": "When this unit is destroyed, create [codeint0] copies and apply this unit's upgrades and stat changes."
       },
       "replacement_texts": {
         "english": "<b>Replicate</b>"
