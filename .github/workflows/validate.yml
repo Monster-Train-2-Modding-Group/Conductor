@@ -25,6 +25,12 @@ jobs:
 
     - name: Validate JSON Schema
       shell: bash
-      run: |
-        shopt -s globstar
-        check-jsonschema Conductor/json/**/*.json --schemafile https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json
+run: |
+        mapfile -d '' files < <(find . -path './.github' -prune -o -type f -path '*/json/*.json' -print0)
+        if [ "${#files[@]}" -eq 0 ]; then
+          echo "Error: No JSON files matched!"
+          exit 1
+        fi
+        printf 'Validating %d files:\n' "${#files[@]}"
+        printf ' - %s\n' "${files[@]}"
+        check-jsonschema --schemafile https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json "${files[@]}"
