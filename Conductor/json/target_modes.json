@@ -8,10 +8,10 @@
       "id": "override_target_character"
     },
     {
-      "id": "in_front_of_self"
+      "id": "unit_in_front_of_self"
     },
     {
-      "id": "behind_self"
+      "id": "unit_behind_self"
     },
     {
       "id": "around_self"

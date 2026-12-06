@@ -104,6 +104,8 @@ namespace Conductor
                     // Parse Essences.
                     c.GetInstance<UnitEssenceProcessor>().Run();
                     c.GetInstance<HudProcessor>().Run();
+
+                    // Can only do this at this point. Copy the I2Loc term before the localizations are uploaded.
                     if (Flags.ShardStatusTooltipTextIsGeneric)
                     {
                         Utilities.CopyI2LocTerm("StatusEffect_CapturedSoul_CardTooltipText", "StatusEffect_StygianBlessing_CardTooltipText");
@@ -113,9 +115,19 @@ namespace Conductor
                     var register = c.GetInstance<IRegister<CardPool>>();
                     Utilities.CardsThatTargetMultipleRooms = register.GetValueOrDefault("CardsThatTargetMultipleRooms");
 
-                    // TOOD Migrate in_front_of_self -> unit_in_front_of_self
+                    var targetModeRegister = c.GetInstance<TargetModeRegister>();
+                    // Migrate in_front_of_self -> unit_in_front_of_self
                     //              behind_self -> unit_behind_self
-                    // var targetModeRegister = c.GetInstance<TargetModeRegister>();
+                    void MigrateTargetMode(string newId, string oldId)
+                    {
+                        var oldKey = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TargetModeEnum, oldId);
+                        var newKey = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TargetModeEnum, newId);
+                        targetModeRegister[newKey] = targetModeRegister[oldKey];
+                    }
+
+                    MigrateTargetMode("in_front_of_self", "unit_in_front_of_self");
+                    MigrateTargetMode("behind_self", "unit_behind_self");
+
 
                     // TODO Migrate pierce -> skewer Framework looks up status effect by GetStatusId().
                     /*var statusEffectRegister = c.GetInstance<StatusEffectDataRegister>();
