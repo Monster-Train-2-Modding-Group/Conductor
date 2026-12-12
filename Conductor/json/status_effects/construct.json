@@ -27,8 +27,9 @@
       // Test These are notifications.
       /* Test 2
       */
+      //Test2
       "notifications": {
-        "english": "Constructed",
+        "english": "Constructed"
         "chinese": "构造完成"
       },
       "display_category": "positive",
