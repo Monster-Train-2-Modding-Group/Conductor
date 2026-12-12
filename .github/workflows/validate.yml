@@ -24,4 +24,5 @@ jobs:
       shell: bash
       run: |
         shopt -s globstar
-        npx --yes @jirutka/ajv-cli validate -s https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json Conductor/json/**/*.json
+        curl -fsSL https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json -o /tmp/schema.json
+        npx --yes @jirutka/ajv-cli validate -s /tmp/schema.json Conductor/json/**/*.json
