@@ -5,19 +5,24 @@
       "id": "replicate",
       "class_name": "@StatusEffectReplicateState",
       "names": {
-        "english": "Replicate"
+        "english": "Replicate",
+        "chinese": "复制"
       },
       "stackable_names": {
-        "english": "Replicate {0}"
+        "english": "Replicate {0}",
+        "chinese": "复制 {0}"
       },
       "card_tooltips": {
-        "english": "When this unit is destroyed, create a copy per stack of <b>Replicate</b> and apply this unit's upgrades and stat changes."
+        "english": "When this unit is destroyed, create a copy per stack of [Conductor_replicate] and apply this unit's upgrades and stat changes.",
+        "chinese": "当此单位被摧毁时，根据 [Conductor_replicate] 的层数创建相应数量的副本，并应用此单位已有的升级与属性变更。"
       },
       "character_tooltips": {
-        "english": "When this unit is destroyed, create [codeint0] copies and apply this unit's upgrades and stat changes."
+        "english": "When this unit is destroyed, create [codeint0] copies and apply this unit's upgrades and stat changes.",
+        "chinese": "当此单位被摧毁时，生成 [codeint0] 个复制体，并应用此单位的升级与属性变更。"
       },
       "replacement_texts": {
-        "english": "<b>Replicate</b>"
+        "english": "<b>Replicate</b>",
+        "chinese": "<b>复制</b>"
       },
       "param_int": 1,
       "trigger_stage": "on_death",

@@ -24,6 +24,7 @@
         "english": "<b>Construct</b>",
         "chinese": "<b>构造体</b>"
       },
+      // Test These are notifications.
       "notifications": {
         "english": "Constructed",
         "chinese": "构造完成"
