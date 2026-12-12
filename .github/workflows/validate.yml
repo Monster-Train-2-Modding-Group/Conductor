@@ -20,9 +20,11 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    - name: Install check-jsonschema
+      run: pip install check-jsonschema pyjson5
+
     - name: Validate JSON Schema
       shell: bash
       run: |
         shopt -s globstar
-        curl -fsSL https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json -o /tmp/schema.json
-        npx --yes @jirutka/ajv-cli validate -s /tmp/schema.json Conductor/json/**/*.json
+        check-jsonschema --force-filetype json5 Conductor/json/**/*.json --schemafile https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json
