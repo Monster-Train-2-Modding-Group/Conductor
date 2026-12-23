@@ -2,6 +2,8 @@
 - Simplified Growth status effect using zeal's implementation as reference. (Removed internal triggers OnGrowthGained and OnGrowthLost)
 - Documentation on the wiki is now fully fleshed out (see it at: https://github.com/Monster-Train-2-Modding-Group/Conductor/wiki)
 - Add chinese localizations for skewer
+- Add RoomStateAddSTatusEffectOnStatusAppliedSelf
+- Add RoomStateSelfDamagePerStatusEffectInRoom
 
 ## V0.6.1
 - Change Evoke to trigger off room abilities (Please note that modders are advised to not change any triggers/effects in the framework if you need to change something make a copy of it AliasTriggerOfType and make your changes. Otherwise changes affect ALL mods using the item and may cause breakages).
