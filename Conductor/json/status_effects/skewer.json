@@ -6,7 +6,7 @@
       "class_name": "@StatusEffectSkewerState",
       "names": {
         "english": "Skewer",
-        "chinese": ""
+        "chinese": "串"
       },
       "stackable_names": {
         "english": "Skewer {0}",
@@ -14,11 +14,11 @@
       },
       "card_tooltips": {
         "english": "Attacks also hit one unit behind the attacked unit per stack.",
-        "chinese": ""
+        "chinese": "在每个部队堆叠中，攻击还会波及被攻击单位后方的一个单位。"
       },
       "character_tooltips": {
         "english": "Attacks also hit [codeint0] units behind the attacked unit.",
-        "chinese": ""
+        "chinese": "攻击还会波及被攻击单位后方的 [codeint0] 个单位。"
       },
       "replacement_texts": {
         "english": "<b>Skewer</b>",
@@ -32,6 +32,15 @@
       "display_category": "persistent",
       "is_stackable": true,
       "icon": "@Skewer"
+    }
+  ],
+  "replacement_texts": [
+    {
+      "key": "skewer",
+      "texts": {
+        "english": "<b>Skewer</b>",
+        "chinese": "<b>串</b>"
+      }
     }
   ],
   "sprites": [

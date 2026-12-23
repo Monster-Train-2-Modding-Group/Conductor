@@ -54,6 +54,7 @@ namespace Conductor
                     c.AddMergedJsonFile(
                         "json/plugin.json",
                         "json/status_effects/brambles.json",
+                        //"json/status_effects/chosen.json",
                         "json/status_effects/construct.json",
                         "json/status_effects/divine_blessing.json",
                         //"json/status_effects/divide.json",
@@ -115,27 +116,24 @@ namespace Conductor
                     var register = c.GetInstance<IRegister<CardPool>>();
                     Utilities.CardsThatTargetMultipleRooms = register.GetValueOrDefault("CardsThatTargetMultipleRooms");
 
-                    var targetModeRegister = c.GetInstance<TargetModeRegister>();
                     // Migrate in_front_of_self -> unit_in_front_of_self
                     //              behind_self -> unit_behind_self
+                    var targetModeRegister = c.GetInstance<TargetModeRegister>();
                     void MigrateTargetMode(string newId, string oldId)
                     {
                         var oldKey = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TargetModeEnum, oldId);
                         var newKey = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TargetModeEnum, newId);
                         targetModeRegister[newKey] = targetModeRegister[oldKey];
                     }
-
                     MigrateTargetMode("in_front_of_self", "unit_in_front_of_self");
                     MigrateTargetMode("behind_self", "unit_behind_self");
 
-
-                    // TODO Migrate pierce -> skewer Framework looks up status effect by GetStatusId().
-                    /*var statusEffectRegister = c.GetInstance<StatusEffectDataRegister>();
-                    var srcId = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.StatusEffect, "skewer");
-                    var dstId = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.StatusEffect, "pierce");
-                    
+                    // Migrate pierce -> skewer.
+                    var statusEffectRegister = c.GetInstance<StatusEffectDataRegister>();
+                    var dstId = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.StatusEffect, "skewer");
+                    var srcId = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.StatusEffect, "pierce");
                     var statusEffectData = statusEffectRegister.GetValueOrDefault(srcId);
-                    statusEffectRegister.Add(dstId, statusEffectData!);*/
+                    statusEffectRegister.Add(dstId, statusEffectData!);
                 }
             );
 
