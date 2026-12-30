@@ -69,7 +69,8 @@ No manual setup is needed.
 
 ## Contributing
 
-Contributions and pull requests are always welcome!
+Contributions and pull requests are always welcome, however we do not accept AI generated contributions. Please see Contributing.md for rules.
+
 If you’d like to help expand Conductor’s features or documentation:
 
 * Open an issue with feature requests or bug reports
